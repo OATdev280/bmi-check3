@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เครื่องคำนวณดัชนีมวลกาย (BMI)</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #9face6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      width: 350px;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #4CAF50;
+      color: white;
+    }
+
+    button:hover {
+      background: #43a047;
+    }
+
+    .result {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>คำนวณดัชนีมวลกาย (BMI)</h2>
+
+  <input type="number" id="weight" placeholder="น้ำหนัก (กิโลกรัม)">
+  <input type="number" id="height" placeholder="ส่วนสูง (เซนติเมตร)">
+
+  <button onclick="calculateBMI()">คำนวณ</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+  function calculateBMI() {
+    const weight = parseFloat(document.getElementById("weight").value);
+    const heightCm = parseFloat(document.getElementById("height").value);
+
+    if (!weight || !heightCm) {
+      document.getElementById("result").innerText = "กรุณากรอกข้อมูลให้ครบ";
+      return;
+    }
+
+    const heightM = heightCm / 100;
+    const bmi = weight / (heightM * heightM);
+
+    let status = "";
+
+    if (bmi < 18.5) {
+      status = "ผอม";
+    } else if (bmi < 23) {
+      status = "ปกติ";
+    } else if (bmi < 25) {
+      status = "ท้วม";
+    } else {
+      status = "อ้วน";
+    }
+
+    document.getElementById("result").innerText =
+      `ค่า BMI ของคุณคือ ${bmi.toFixed(2)} (${status})`;
+  }
+</script>
+
+</body>
+</html>
